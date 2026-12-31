@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>São Paulo FC — Elite Tricolor Quiz (30 Questions)</title>
+  <title>USA Soccer Camp — 30-Second Speaking Builder (Lesson 6)</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -122,6 +122,29 @@
       scrollbar-width: thin;
       scrollbar-color: #dc2626 rgba(15, 23, 42, 0.6);
     }
+
+    /* Word Pill Styling */
+    .word-chip {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .word-chip:hover {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+    }
+
+    /* Timer Pulse when <= 5 seconds */
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 0.7s ease-in-out infinite;
+      color: #fca5a5 !important;
+      border-color: #ef4444 !important;
+    }
   </style>
 </head>
 <body class="select-none">
@@ -134,517 +157,179 @@
   <!-- Main Container -->
   <main class="space-container">
 
-    <!-- Top Navigation Bar with Block-Divided Question Menu -->
+    <!-- Top Navigation Bar -->
     <div id="top-nav-bar" class="hidden bg-slate-900/95 border-b border-slate-700 p-2 sm:px-4 flex flex-col gap-1.5 shrink-0">
       <div class="flex items-center justify-between gap-2">
         <button onclick="goToMenu()" class="bg-slate-800 hover:bg-slate-700 text-white border border-white/80 font-bold py-1 px-3 rounded-full text-xs transition flex items-center gap-1 shadow shrink-0">
           ← Instructions
         </button>
-        <span id="current-block-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-red-300 bg-red-950/80 border border-red-500/50 px-3 py-0.5 rounded-full">
-          Block 1 • History &amp; Foundation (Q1–Q10)
+        <span id="current-block-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 bg-sky-950/80 border border-sky-500/50 px-3 py-0.5 rounded-full">
+          Block 1 • On the Pitch (1–5)
         </span>
       </div>
 
-      <!-- Block-Divided Question Navigator (Q1–Q30) -->
-      <div id="question-nav-menu" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 pt-0.5">
+      <!-- Block-Divided Navigator (1–15) -->
+      <div id="round-nav-menu" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 pt-0.5">
         <!-- Generated Dynamically -->
       </div>
     </div>
 
     <!-- Scrollable Content Area -->
     <div id="app-content" class="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 min-h-0">
-      <!-- Welcome / Questions / Summary rendered here -->
+      <!-- Welcome / Speaking Challenge / Summary rendered here -->
     </div>
 
   </main>
 
   <!-- Footer -->
   <footer class="text-center text-[11px] text-slate-400 mt-2.5 opacity-80 shrink-0 relative z-10">
-    <p>USA Soccer Camp Pre-Season Program • Lesson 6 Warm-Up: São Paulo FC Elite Trivia</p>
+    <p>USA Soccer Camp Pre-Season Program • Lesson 6: 30-Second Speaking Builder</p>
     <p class="text-[9px] text-slate-500 mt-0.5">Interactive Online Training Module</p>
   </footer>
 
   <script>
     // =========================================================================
-    // RAW QUESTION BANK (30 HARDCORE TRICOLOR QUESTIONS • 5 OPTIONS EACH)
-    // Every distractor blends true facts with one subtle inaccuracy.
-    // Block 1 (Q1–Q10): History, Foundation & Morumbi Stadium
-    // Block 2 (Q11–Q20): International & National Titles
-    // Block 3 (Q21–Q30): Legends, Managers & Curiosities
+    // 15 SPEAKING CHALLENGES (3 BLOCKS OF 5)
+    // All strings safely quoted with double quotes to avoid syntax errors.
     // =========================================================================
-
-    const rawQuestions = [
-      // -----------------------------------------------------------------------
-      // BLOCK 1: HISTORY, FOUNDATION & MORUMBI (Q1–Q10)
-      // -----------------------------------------------------------------------
+    const rawChallenges = [
+      // BLOCK 1: ON THE PITCH & TACTICS (1–5)
       {
         block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • History & Foundation (Question 1 of 30)',
-        prompt: "Which combination accurately describes the original foundation and the 1935 refoundation of São Paulo Futebol Clube?",
-        options: [
-          "Founded on January 25, 1930, by members of Club Athletico Paulistano and Associação Atlética das Palmeiras, it temporarily suspended activities in May 1935 and was officially refounded on December 16, 1935.",
-          "Founded on January 25, 1930, by members of Club Athletico Paulistano and Club Atlético Ypiranga, it suspended activities in 1935 and was refounded on December 16, 1935.",
-          "Founded on January 25, 1930, by Paulistano and A.A. das Palmeiras, it merged with Clube de Regatas Tietê in May 1935 and was refounded on November 15, 1935.",
-          "Founded on December 16, 1930, by Paulistano and A.A. das Palmeiras, it went bankrupt in 1935 before being refounded on January 25, 1935, as São Paulo da Floresta.",
-          "Founded on January 25, 1930, solely by former Club Athletico Paulistano directors, it suspended football in May 1935 and was refounded on December 16, 1935, adopting the current colors for the first time."
-        ],
-        correctIndex: 0,
-        explanation: "SPFC was founded on January 25, 1930, from the union of Club Athletico Paulistano (red/white) and Associação Atlética das Palmeiras (black/white), merged briefly with CR Tietê in May 1935, and was refounded on December 16, 1935."
+        tier: "On the Pitch",
+        context: "High Press — Instruct your teammates right after losing possession.",
+        words: ["press", "immediately", "lose the ball", "center backs", "when"],
+        ideal: "When we lose the ball, press the center backs immediately!",
+        tip: "Use a strong, urgent voice! Notice 'immediately' can go at the end or right after 'press'."
       },
       {
         block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • Nickname Origin (Question 2 of 30)',
-        prompt: "Why did São Paulo FC become famously known as 'São Paulo da Floresta' in its early years?",
-        options: [
-          "Because the club inherited A.A. das Palmeiras' stadium located in the Chácara da Floresta neighborhood, right beside the Tietê River.",
-          "Because the team's first training ground was built inside the Cantareira State Forest in northern São Paulo.",
-          "Because the club's original founding charter was signed under a grove of pine trees at Ibirapuera Park in 1930.",
-          "Because the club briefly wore dark green jerseys during its 1931 Campeonato Paulista campaign.",
-          "Because journalist Thomaz Mazzoni nicknamed the team after a famous coffee plantation owned by the club's first president."
-        ],
-        correctIndex: 0,
-        explanation: "São Paulo inherited A.A. das Palmeiras' Chácara da Floresta ground along the Tietê River, earning the affectionate historical nickname 'São Paulo da Floresta'."
+        tier: "On the Pitch",
+        context: "Tactical Correction — Telling a teammate to receive the ball better.",
+        words: ["open", "body", "first touch", "outside foot", "before"],
+        ideal: "Open your body before your first touch and play with your outside foot.",
+        tip: "Stress the action verbs: OPEN and PLAY. This is classic coaching language."
       },
       {
         block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • Club Colors & Crest (Question 3 of 30)',
-        prompt: "Which statement accurately captures the symbolism of São Paulo FC's crest stars and colors?",
-        options: [
-          "Red and white came from Paulistano, black and white from A.A. das Palmeiras; the two golden stars honor Adhemar Ferreira da Silva's Olympic triple-jump records, while the three red stars represent the three World titles.",
-          "Red and white came from Paulistano, black and white from A.A. das Palmeiras; the three golden stars represent the three Libertadores titles, while the two red stars honor Adhemar Ferreira da Silva.",
-          "The colors represent the flag of the State of São Paulo; the five stars on top of the crest represent the club's first five Brazilian League championships won between 1977 and 2007.",
-          "Red, black, and white came from CR Tietê; the two golden stars commemorate the club's 1930 and 1935 foundations, while the three red stars mark the 1992, 1993, and 2005 Intercontinental/Club World titles.",
-          "The crest was designed in 1930 by Friedenreich; the two golden stars honor Leônidas da Silva's 1938 World Cup Golden Boot, and the three red stars honor the three consecutive Brasileirões (2006–2008)."
-        ],
-        correctIndex: 0,
-        explanation: "SPFC's crest has two golden stars honoring São Paulo athlete Adhemar Ferreira da Silva (Olympic champion & world record holder in the triple jump, 1952 and 1955) and three red stars representing the 1992, 1993, and 2005 world titles."
+        tier: "On the Pitch",
+        context: "Transition — Asking the midfielder for a quick pass into space.",
+        words: ["through ball", "right wing", "overlap", "behind", "play"],
+        ideal: "Play a through ball behind the defense on the right wing for the overlap!",
+        tip: "'Through ball' = passe em profundidade. Keep the sentence fast and direct."
       },
       {
         block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • Morumbi Stadium (Question 4 of 30)',
-        prompt: "Which detail accurately describes the official inauguration of Estádio do Morumbi on October 2, 1960?",
-        options: [
-          "São Paulo defeated Sporting Lisbon 1–0 in a friendly, with Peixinho scoring the very first goal in the stadium's history.",
-          "São Paulo defeated Benfica 1–0 in a friendly, with Peixinho scoring the very first goal in the stadium's history.",
-          "São Paulo defeated Sporting Lisbon 2–1 in a friendly, with Canhoteiro scoring the stadium's first-ever goal.",
-          "São Paulo drew 1–1 with Santos, with Pelé scoring first and Peixinho equalizing in the second half.",
-          "São Paulo defeated Sporting Lisbon 1–0 in a friendly, with Gino Orlando scoring the very first goal in the stadium's history."
-        ],
-        correctIndex: 0,
-        explanation: "Estádio Cícero Pompeu de Toledo (Morumbi) opened partially on October 2, 1960, with a 1–0 victory over Sporting Clube de Portugal; Arnaldo Poffo Garcia (Peixinho) scored the historic first goal."
+        tier: "On the Pitch",
+        context: "Set Piece — Organizing the defense on a corner kick.",
+        words: ["far post", "mark", "tightly", "man-to-man", "step up"],
+        ideal: "Mark man-to-man tightly, cover the far post, and step up together on the clearance!",
+        tip: "In English, 'far post' = segunda trave; 'near post' = primeira trave."
       },
       {
         block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • Morumbi Architecture & Capacity (Question 5 of 30)',
-        prompt: "Who designed Estádio do Morumbi, and what is the club's official all-time record attendance at the stadium?",
-        options: [
-          "Architect João Batista Vilanova Artigas designed it, and the all-time record attendance for a São Paulo match was 122,209 (against Santos in 1980, though the stadium's absolute record is 146,082 for Corinthians vs. Ponte Preta in 1977).",
-          "Architect Oscar Niemeyer designed it, and São Paulo's record attendance was 122,209 against Santos in the 1980 Paulista final.",
-          "Architect Vilanova Artigas designed it, and the stadium's absolute all-time record was 146,082 during the 1992 Libertadores final against Newell's Old Boys.",
-          "Architect Rino Levi designed it, and São Paulo's record crowd was 115,435 during the 1993 Intercontinental Cup celebration.",
-          "Architect João Batista Vilanova Artigas designed it, and the stadium's absolute all-time record attendance was 122,209 for Corinthians vs. Ponte Preta in 1977."
-        ],
-        correctIndex: 0,
-        explanation: "Vilanova Artigas designed Morumbi. São Paulo's largest crowd in its own match was 122,209 (Santos 1–0 SPFC, 1980 Paulista final), while the absolute stadium record is 146,082 (Corinthians vs. Ponte Preta, 1977 Paulista final)."
-      },
-      {
-        block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • The 'Coin Toss' Era (Question 6 of 30)',
-        prompt: "Which historical milestone occurred during São Paulo FC's legendary 1940s era known as 'O Rolo Compressor'?",
-        options: [
-          "The club won five Campeonato Paulista titles between 1943 and 1949, anchored by the famous signing of Leônidas da Silva in 1942.",
-          "The club won five consecutive Campeonato Paulista titles from 1943 to 1947, anchored by Telê Santana as head coach.",
-          "The club signed Arthur Friedenreich from Flamengo in 1942 and went unbeaten in every Paulista championship of the decade.",
-          "The club won three Campeonato Paulista titles in the 1940s, all decided in finals at the newly built Morumbi Stadium.",
-          "The club bought Leônidas da Silva from Palmeiras in 1942 and won the first-ever Copa Libertadores in 1948."
-        ],
-        correctIndex: 0,
-        explanation: "Known as the 'Rolo Compressor', SPFC signed Leônidas da Silva from Flamengo in 1942 and won the Paulista titles in 1943, 1945, 1946 (unbeaten), 1948, and 1949."
-      },
-      {
-        block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • The 1943 Coin Prophecy (Question 7 of 30)',
-        prompt: "According to classic São Paulo folklore, what did the famous phrase 'A moeda caiu em pé' refer to?",
-        options: [
-          "The club's improbable 1943 Campeonato Paulista triumph after rivals doubted Leônidas da Silva and the team's bold 'bet' that the coin would land standing on its edge.",
-          "The 1992 Libertadores penalty shootout coin toss won by Raí before kicking against Newell's Old Boys.",
-          "The 2005 Club World Cup final when Rogério Ceni won the coin toss against Steven Gerrard.",
-          "The 1935 refoundation meeting when directors flipped a coin to decide between red and green as the third club color.",
-          "The 1977 Brasileirão final in Belo Horizonte when Dario Pereyra picked up a lucky coin from the grass before the shootout."
-        ],
-        correctIndex: 0,
-        explanation: "In 1943, journalists wrote it was as likely for SPFC to win the Paulista with an expensive squad as for a coin to land standing upright ('a moeda cair em pé'). São Paulo won the title and immortalized the phrase."
-      },
-      {
-        block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • The Club Anthem (Question 8 of 30)',
-        prompt: "Who composed the official São Paulo FC anthem ('Salve o Tricolor Paulista'), and when was it officially adopted?",
-        options: [
-          "It was composed by Porphyrio da Paz (music and lyrics) and first performed publicly in 1936, becoming the official anthem in 1942.",
-          "It was composed by Lamartine Babo in 1930 and adopted immediately upon the club's refoundation in 1935.",
-          "It was composed by Ary Barroso in 1942, shortly after the club opened the Pacaembu Stadium.",
-          "It was composed by Porphyrio da Paz with lyrics written by journalist Geraldo José de Almeida in 1960.",
-          "It was composed by Adoniran Barbosa in 1936 and officially adopted when Morumbi opened in 1960."
-        ],
-        correctIndex: 0,
-        explanation: "Lieutenant Porphyrio da Paz wrote both the lyrics and music of 'Salve o Tricolor Paulista', first sung in 1936 and officially adopted in 1942."
-      },
-      {
-        block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • Record Unbeaten Streak (Question 9 of 30)',
-        prompt: "During the 1970s, São Paulo FC established a historic period of stability. Which statement is completely accurate about the 1977 Brazilian Championship title?",
-        options: [
-          "Managed by Rubens Minelli, São Paulo won its first Brasileirão title by beating Atlético Mineiro on penalties (3–2) at Mineirão after a 0–0 draw.",
-          "Managed by Telê Santana, São Paulo won its first Brasileirão title by beating Atlético Mineiro 2–1 in regular time at Morumbi.",
-          "Managed by Rubens Minelli, São Paulo defeated Guarani on penalties at Mineirão in the club's first national title.",
-          "Managed by Cilinho, São Paulo beat Atlético Mineiro 3–2 on penalties after a 1–1 draw featuring a goal by Serginho Chulapa.",
-          "Managed by Rubens Minelli, São Paulo won its first Brasileirão unbeaten, defeating Atlético Mineiro 3–2 in extra time."
-        ],
-        correctIndex: 0,
-        explanation: "Under Rubens Minelli, SPFC won its first Brasileirão in March 1978 (the 1977 edition), drawing 0–0 with unbeaten Atlético-MG at Mineirão and winning 3–2 on penalties."
-      },
-      {
-        block: 1,
-        tier: 'History & Origins (1–10)',
-        category: 'Block 1 • The 'Menudos do Morumbi' (Question 10 of 30)',
-        prompt: "Which manager led the iconic 1980s attacking squad known as 'Menudos do Morumbi', featuring Müller, Silas, and Careca?",
-        options: [
-          "Cilinho (Otacílio Pires de Camargo), who won the 1985 Campeonato Paulista with that youthful, fast-paced side.",
-          "Telê Santana, who built the Menudos immediately before winning the 1986 Brazilian Championship.",
-          "Pepe (José Macia), who managed the Menudos exclusively during the 1986 Brasileirão final against Guarani.",
-          "Carlos Alberto Silva, who coached the Menudos during the 1985 Paulista title run.",
-          "Muricy Ramalho, who began his head-coaching career leading the Menudos do Morumbi in 1985."
-        ],
-        correctIndex: 0,
-        explanation: "Cilinho coached the youthful, high-speed 1985 Paulista champion team affectionately called 'Menudos do Morumbi' (Müller, Silas, Careca, Pita, Sidney)."
+        tier: "On the Pitch",
+        context: "Game Management — Encouraging the team when tired in the last 10 minutes.",
+        words: ["keep possession", "stay calm", "compact", "final ten minutes", "don't rush"],
+        ideal: "Stay calm, keep possession, stay compact, and don't rush the pass in the final ten minutes.",
+        tip: "Use 'don't rush' instead of 'don't hurry' when talking about passing tempo."
       },
 
-      // -----------------------------------------------------------------------
-      // BLOCK 2: INTERNATIONAL & NATIONAL TITLES (Q11–Q20)
-      // -----------------------------------------------------------------------
+      // BLOCK 2: ATHLETIC TRAINER & RECOVERY (6–10)
       {
         block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 1992 Copa Libertadores (Question 11 of 30)',
-        prompt: "In the 1992 Copa Libertadores final against Newell's Old Boys, which combination of facts is strictly accurate?",
-        options: [
-          "After losing 1–0 in Rosario and winning 1–0 at Morumbi with a Raí penalty, São Paulo won the shootout 3–2, with Zetti saving Gamboa's kick.",
-          "After losing 1–0 in Rosario and winning 1–0 at Morumbi with a Palhinha goal, São Paulo won the shootout 3–2, with Zetti saving Berizzo's kick.",
-          "After drawing 0–0 in Rosario and winning 2–0 at Morumbi, São Paulo lifted its first Libertadores without needing penalties.",
-          "After losing 2–1 in Rosario and winning 1–0 at Morumbi with a Raí penalty, São Paulo won the shootout 4–3 against Marcelo Bielsa's team.",
-          "After losing 1–0 in Rosario and winning 1–0 at Morumbi with a Raí free kick, São Paulo won the shootout 3–2, with Zetti scoring the winning penalty."
-        ],
-        correctIndex: 0,
-        explanation: "SPFC lost 1–0 in Rosario, won 1–0 at Morumbi (Raí penalty), and won 3–2 on penalties, with Zetti saving Fernando Gamboa's decisive spot kick against Marcelo Bielsa's Newell's."
+        tier: "Clinic & Recovery",
+        context: "Explaining an Injury — Telling the athletic trainer how your ankle got hurt.",
+        words: ["rolled", "ankle", "landing", "after", "header"],
+        ideal: "I rolled my ankle right after landing awkwardly from a header.",
+        tip: "'I rolled my ankle' is the most natural way to say 'torci o tornozelo'."
       },
       {
         block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 1992 Intercontinental Cup (Question 12 of 30)',
-        prompt: "During the 1992 Intercontinental Cup in Tokyo against Johan Cruyff's Barcelona, how did São Paulo overturn the opening goal?",
-        options: [
-          "Hristo Stoichkov scored early for Barcelona, before Raí equalized (with a deflected belly/thigh touch off Müller's cross) and then curled in a legendary second-half free kick to win 2–1.",
-          "Hristo Stoichkov scored early for Barcelona, before Palhinha equalized and Raí scored a stoppage-time penalty to win 2–1.",
-          "Ronald Koeman scored from a free kick early on, before Raí scored twice from open play to win 2–1.",
-          "Hristo Stoichkov scored early, before Müller equalized from a corner and Raí curled in a free kick to seal a 2–1 triumph.",
-          "Romário scored early for Barcelona, before Raí answered with a brace (one header and one free kick) in a 2–1 victory."
-        ],
-        correctIndex: 0,
-        explanation: "Stoichkov put Barcelona ahead in the 12th minute. Raí equalized off Müller's cross and scored an unforgettable right-footed free kick in the 78th minute for the 2–1 win."
+        tier: "Clinic & Recovery",
+        context: "Muscle Tightness — Warning the coach before a heavy sprint drill.",
+        words: ["calf", "really tight", "hamstring", "warm up", "sprints"],
+        ideal: "My calf is really tight today, so I need to warm up more before doing heavy sprints.",
+        tip: "Avoid saying 'I am with pain in my calf.' Say 'My calf is tight' or 'My calf hurts.'"
       },
       {
         block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 1993 Copa Libertadores (Question 13 of 30)',
-        prompt: "Which statement accurately describes São Paulo FC's 1993 Copa Libertadores title run?",
-        options: [
-          "São Paulo smashed Universidad Católica 5–1 at Morumbi in the first leg of the final, and despite losing 2–0 in Santiago, won 5–3 on aggregate.",
-          "São Paulo defeated Universidad Católica 5–1 at Morumbi in the first leg and drew 1–1 in Santiago to retain the trophy.",
-          "São Paulo defeated Olimpia 5–1 at Morumbi in the first leg, losing 2–0 in Asunción to win 5–3 on aggregate.",
-          "São Paulo defeated Universidad Católica 4–0 in the first leg at Morumbi and lost 2–0 in Chile to win 4–2 on aggregate.",
-          "São Paulo beat Universidad Católica 5–1 in Chile in the first leg before lifting the trophy at Morumbi after a 2–0 home loss."
-        ],
-        correctIndex: 0,
-        explanation: "In the 1993 Libertadores final, SPFC routed Universidad Católica 5–1 at Morumbi (first leg) and held on despite a 2–0 defeat in Santiago to lift back-to-back titles."
+        tier: "Clinic & Recovery",
+        context: "Medication & Allergies — Answering the trainer's question about ibuprofen.",
+        words: ["allergic", "medication", "painkillers", "no", "take"],
+        ideal: "No, I'm not allergic to any medication, so it's safe for me to take painkillers.",
+        tip: "Watch the pronunciation of 'allergic' (uh-LER-jik)."
       },
       {
         block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 1993 Intercontinental Cup (Question 14 of 30)',
-        prompt: "Who were the three São Paulo FC goalscorers in the unforgettable 3–2 victory over AC Milan in the 1993 Intercontinental Cup?",
-        options: [
-          "Palhinha, Toninho Cerezo, and Müller (whose heel/back deflection off Costacurta's clearance sealed the 3–2 win in the 86th minute).",
-          "Raí, Toninho Cerezo, and Müller (who scored the winner late in the second half).",
-          "Palhinha, Cafu, and Müller (with Massaro and Papin scoring for Fabio Capello's Milan).",
-          "Palhinha, Toninho Cerezo, and Leonardo (with Müller providing two assists in Tokyo).",
-          "Palhinha, Toninho Cerezo, and Müller, after Milan initially took a 1–0 lead through Marco van Basten."
-        ],
-        correctIndex: 0,
-        explanation: "Palhinha (19'), Toninho Cerezo (59'), and Müller (86', inadvertently deflecting Costacurta's clearance with his heel) scored in the 3–2 win over Capello's Milan (Massaro and Papin scored for Milan)."
+        tier: "Clinic & Recovery",
+        context: "Ice & Recovery — Asking the staff how long you should ice your knee.",
+        words: ["how long", "ice pack", "swelling", "minutes", "practice"],
+        ideal: "How long should I keep the ice pack on my knee to reduce the swelling after practice?",
+        tip: "'Swelling' = inchaço. This is an essential clinic word in the US."
       },
       {
         block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 1993 Supercopa & 1994 Recopa (Question 15 of 30)',
-        prompt: "Besides the Libertadores and World titles, which rare feat did São Paulo accomplish in 1993 and 1994 under Telê Santana?",
-        options: [
-          "In 1993, São Paulo won four international trophies (Libertadores, Supercopa Libertadores, Recopa Sudamericana, and Intercontinental Cup) and repeated the Recopa in 1994 against Botafogo.",
-          "In 1993, São Paulo won the Copa do Brasil, Libertadores, Supercopa, and Intercontinental Cup in the same calendar year.",
-          "In 1994, São Paulo won its first Copa Conmebol using Telê Santana's main first-team squad against Peñarol.",
-          "In 1993, São Paulo won the Recopa Sudamericana against Cruzeiro in Tokyo and the Supercopa against Flamengo at Morumbi.",
-          "In 1994, São Paulo defended the Copa Libertadores title by defeating Vélez Sarsfield in the final."
-        ],
-        correctIndex: 0,
-        explanation: "In 1993, SPFC swept four international trophies (Libertadores, Recopa vs. Cruzeiro, Supercopa vs. Flamengo, Intercontinental vs. Milan), then won the 1994 Recopa vs. Botafogo in Kobe."
-      },
-      {
-        block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 1994 Copa Conmebol (Question 16 of 30)',
-        prompt: "What made São Paulo FC's 1994 Copa Conmebol triumph particularly famous in Brazilian football history?",
-        options: [
-          "The team, affectionately called the 'Expressinho Tricolor', was made up mostly of youth reserves coached by Muricy Ramalho and beat Peñarol 6–1 in the first leg of the final.",
-          "The team, known as 'Expressinho Tricolor', was coached by Telê Santana and defeated Atlético Mineiro in the final.",
-          "The club played all matches away from home and defeated Peñarol 6–1 in Montevideo in the decisive leg.",
-          "The squad featured Rogério Ceni as captain and veteran Raí as top scorer of the tournament.",
-          "It marked São Paulo's only international title won on penalties after losing 6–1 to Peñarol."
-        ],
-        correctIndex: 0,
-        explanation: "The 1994 'Expressinho Tricolor', coached by young assistant Muricy Ramalho with youth players including Rogério Ceni and Denílson, smashed Peñarol 6–1 at Morumbi and lifted the trophy despite a 3–0 loss in Uruguay."
-      },
-      {
-        block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 2005 Copa Libertadores (Question 17 of 30)',
-        prompt: "Which statement accurately describes the 2005 Copa Libertadores final between São Paulo and Athletico Paranaense?",
-        options: [
-          "After a 1–1 draw in Porto Alegre (Beira-Rio), São Paulo dominated the second leg at Morumbi with a 4–0 victory (goals by Amoroso, Fabão, Luizão, and Diego Tardelli).",
-          "After a 1–1 draw at Arena da Baixada in Curitiba, São Paulo won the second leg 4–0 at Morumbi.",
-          "After a 1–1 draw at Beira-Rio, São Paulo won 4–0 at Morumbi with goals by Amoroso, Fabão, Grafite, and Diego Tardelli.",
-          "After losing 1–0 in Porto Alegre, São Paulo overturned the tie with a 4–0 win at Morumbi led by coach Muricy Ramalho.",
-          "After a 2–2 draw at Beira-Rio, São Paulo defeated Athletico 3–0 at Morumbi to lift its third Libertadores."
-        ],
-        correctIndex: 0,
-        explanation: "Because Arena da Baixada didn't meet CONMEBOL's final capacity requirement, the first leg was moved to Beira-Rio (1–1). SPFC won 4–0 at Morumbi under Paulo Autuori (Amoroso, Fabão, Luizão, Diego Tardelli)."
-      },
-      {
-        block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 2005 Club World Cup (Question 18 of 30)',
-        prompt: "In the 2005 FIFA Club World Championship final against Liverpool (1–0), which detail is 100% accurate?",
-        options: [
-          "Mineiro scored the decisive goal off an Aloísio Chulapa pass in the 27th minute, Liverpool had three goals disallowed, and Rogério Ceni won both Man of the Match and the tournament's Golden Ball.",
-          "Aloísio Chulapa scored the decisive goal off a Mineiro pass in the 27th minute, Liverpool had three goals disallowed, and Rogério Ceni won the Golden Ball.",
-          "Mineiro scored from a penalty in the 27th minute, Liverpool hit the crossbar twice, and Diego Lugano won the tournament's Golden Ball.",
-          "Mineiro scored in the 27th minute off a Danilo pass, Liverpool had two goals disallowed, and Rogério Ceni saved a Steven Gerrard penalty.",
-          "Mineiro scored the winner in Yokohama, Liverpool had three goals disallowed, and Rafael Benítez's team lost despite having beaten Milan in Istanbul on penalties with a 1–0 scoreline."
-        ],
-        correctIndex: 0,
-        explanation: "On December 18, 2005, in Yokohama, Mineiro scored from Aloísio Chulapa's through ball (27'), Liverpool had three goals correctly disallowed, and Rogério Ceni delivered an all-time performance—winning Man of the Match and Golden Ball."
-      },
-      {
-        block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • The Historic 2006–2008 Three-Peat (Question 19 of 30)',
-        prompt: "What made São Paulo FC's historic 'Hexa Brasileiro' run (2006, 2007, 2008) under Muricy Ramalho unprecedented in Brazilian football?",
-        options: [
-          "São Paulo became the first—and still only—club to win three consecutive Série A titles in the points-system era (era dos pontos corridos), conceding only 19 goals in 38 games in 2007.",
-          "São Paulo became the first club to win three consecutive Brasileirões undefeated, conceding only 19 goals across all three seasons combined.",
-          "São Paulo won all three titles by finishing at least 15 points ahead of the runner-up in 2006, 2007, and 2008.",
-          "São Paulo won the 2006 title against Grêmio, the 2007 title against Palmeiras, and the 2008 title against Goiás in knockout finals.",
-          "São Paulo won three consecutive titles under Muricy Ramalho after lifting the 2006 Copa Libertadores against Internacional."
-        ],
-        correctIndex: 0,
-        explanation: "Muricy Ramalho led SPFC to the unprecedented 2006–2007–2008 three-peat in the points-system era. In 2007, the defense allowed just 19 goals in 38 matches—a modern Série A record."
-      },
-      {
-        block: 2,
-        tier: 'Titles & Finals (11–20)',
-        category: 'Block 2 • 2012 Sudamericana & 2023 Copa do Brasil (Question 20 of 30)',
-        prompt: "Which statement accurately links São Paulo FC's 2012 Copa Sudamericana and 2023 Copa do Brasil titles?",
-        options: [
-          "In 2012, SPFC beat Tigre after the Argentine club refused to return for the second half at Morumbi (leading 2–0); in 2023, SPFC won its first Copa do Brasil by beating Flamengo 2–1 on aggregate under Dorival Júnior.",
-          "In 2012, SPFC beat Tigre 2–0 on aggregate in Buenos Aires; in 2023, SPFC won its first Copa do Brasil under Rogério Ceni by beating Flamengo 2–1.",
-          "In 2012, Lucas Moura and Osvaldo scored against Tigre before halftime; in 2023, Calleri and Rodrigo Nestor scored in the 1–1 second leg against Flamengo.",
-          "In 2012, SPFC won the Sudamericana against Lanús at Morumbi; in 2023, SPFC beat Flamengo 1–0 at Maracanã and 1–1 at Morumbi.",
-          "In 2012, Tigre refused to play the second half after a 2–2 first-half draw; in 2023, SPFC finally captured the only major domestic trophy missing from its cabinet."
-        ],
-        correctIndex: 0,
-        explanation: "In 2012, SPFC led Tigre 2–0 at halftime (Lucas Moura and Osvaldo) when the visitors refused to return. In 2023, Dorival Júnior led SPFC to its maiden Copa do Brasil title over Flamengo (1–0 away via Calleri; 1–1 at Morumbi via Rodrigo Nestor)."
+        tier: "Clinic & Recovery",
+        context: "Negotiating Rest — Asking to skip scrimmage so you don't make an injury worse.",
+        words: ["sit out", "scrimmage", "prevent", "worse", "ready tomorrow"],
+        ideal: "Can I sit out the scrimmage today to prevent making it worse and be ready tomorrow?",
+        tip: "'Sit out' = ficar de fora (de um treino ou jogo) por precaução."
       },
 
-      // -----------------------------------------------------------------------
-      // BLOCK 3: LEGENDS, MANAGERS & CURIOSITIES (Q21–Q30)
-      // -----------------------------------------------------------------------
+      // BLOCK 3: OFF THE PITCH & PRESS CONFERENCE (11–15)
       {
         block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • Rogério Ceni Records (Question 21 of 30)',
-        prompt: "Which combination of career numbers for Rogério Ceni ('O Mito') is strictly accurate?",
-        options: [
-          "He played 1,237 official matches for São Paulo FC and scored 131 official goals—making him the highest-scoring goalkeeper in football history.",
-          "He played 1,237 official matches for São Paulo FC and scored 132 official goals, including his 100th against Corinthians at Morumbi.",
-          "He played 1,117 official matches for São Paulo FC and scored 131 official goals, all from direct free kicks and penalties.",
-          "He scored his 100th career goal from a penalty against Corinthians in Arena Barueri in 2011.",
-          "He played 1,237 official matches and scored 131 goals, finishing his career without ever winning a Campeonato Paulista."
-        ],
-        correctIndex: 0,
-        explanation: "Rogério Ceni played 1,237 official games for SPFC and scored 131 official goals (his iconic 100th came from a free kick against Corinthians at Arena Barueri on March 27, 2011)."
+        tier: "Camp & Media",
+        context: "Cafeteria — Arriving late after training and asking for a recovery meal.",
+        words: ["late from training", "still open", "protein", "carbs", "grab"],
+        ideal: "Sorry I'm late from training—is the cafeteria still open so I can grab some protein and carbs?",
+        tip: "'Grab some food/protein' is super natural everyday American English."
       },
       {
         block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • All-Time Top Scorer (Question 22 of 30)',
-        prompt: "Who is the all-time leading goalscorer in São Paulo FC history, and how many goals did he score?",
-        options: [
-          "Serginho Chulapa, with 242 goals scored between 1973 and 1982.",
-          "Luís Fabiano, with 242 goals scored across two spells with the club.",
-          "Gino Orlando, with 242 goals scored in the 1950s and 1960s.",
-          "França, with 212 goals scored between 1996 and 2002.",
-          "Raí, with 233 goals scored across his legendary career at Morumbi."
-        ],
-        correctIndex: 0,
-        explanation: "Serginho Chulapa is SPFC's all-time top scorer with 242 goals, ahead of Gino Orlando (233) and Luís Fabiano (212)."
+        tier: "Camp & Media",
+        context: "Dorm Room — Politely asking your roommate to lower his music at night.",
+        words: ["early training", "6:30 AM", "headphones", "mind", "turning down"],
+        ideal: "Hey, we have early training at 6:30 AM tomorrow—would you mind turning down the music or using headphones?",
+        tip: "'Would you mind + -ing' is the most polite way to ask a teammate for a favor."
       },
       {
         block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • Telê Santana Legacy (Question 23 of 30)',
-        prompt: "How many matches did 'Mestre' Telê Santana manage São Paulo FC, and what iconic habit was he known for on the training pitch?",
-        options: [
-          "He managed 410 official games, won 10 major titles (including 2 Libertadores and 2 Intercontinentals), and personally trained players' ball control and crossing after regular sessions.",
-          "He managed 410 official games, won 3 Libertadores titles, and never won a Campeonato Paulista.",
-          "He managed 477 official games—the club's all-time record—surpassing Vicente Feola.",
-          "He managed SPFC from 1990 to 1998, winning the 1996 Brasileirão before retiring.",
-          "He managed 410 official games and strictly banned fullbacks like Cafu from crossing the halfway line."
-        ],
-        correctIndex: 0,
-        explanation: "Telê Santana coached 410 official matches (1990–1996), winning 10 major trophies. Vicente Feola holds the all-time record for matches coached (532)."
+        tier: "Camp & Media",
+        context: "Post-Match Interview — Talking the reporter through your winning goal.",
+        words: ["decisive goal", "cut inside", "defender", "far corner", "left foot"],
+        ideal: "For the decisive goal, I cut inside past the defender and placed it into the far corner with my left foot.",
+        tip: "Great structure: 'I cut inside... and placed it into the far corner.'"
       },
       {
         block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • Cotia Academy Gems (Question 24 of 30)',
-        prompt: "Which group of world-class players was developed inside São Paulo FC's academy system (either before or at CFA Laudo Natel in Cotia)?",
-        options: [
-          "Kaká, Casemiro, Lucas Moura, Éder Militão, and Cafu.",
-          "Kaká, Casemiro, Neymar, Lucas Moura, and Cafu.",
-          "Kaká, Casemiro, Lucas Moura, Vinícius Jr., and Antony.",
-          "Kaká, Casemiro, Lucas Moura, Thiago Silva, and Militão.",
-          "Kaká, Casemiro, Gabriel Jesus, Lucas Moura, and Cafu."
-        ],
-        correctIndex: 0,
-        explanation: "Kaká (2007 Ballon d'Or), Cafu, Casemiro, Lucas Moura, and Éder Militão were all developed in SPFC's youth system. Neymar (Santos), Vinícius Jr. (Flamengo), Thiago Silva (Fluminense/RS), and Gabriel Jesus (Palmeiras) were not."
+        tier: "Camp & Media",
+        context: "Post-Match Interview — Explaining what changed after halftime.",
+        words: ["second half", "intensity", "won the duels", "trust", "each other"],
+        ideal: "In the second half, we raised our intensity, won more duels, and started trusting each other on the ball.",
+        tip: "Notice 'raised our intensity' = aumentamos nossa intensidade."
       },
       {
         block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • World Cup Representation (Question 25 of 30)',
-        prompt: "What unique distinction connects São Paulo FC players to Brazil's five FIFA World Cup titles?",
-        options: [
-          "São Paulo had at least one active club player called up for the 1958, 1962, 1970, 1994, and 2002 World Cup-winning squads—plus captains Bellini (former), Cafu (former/record), and Zetti/Müller/Leonardo (1994).",
-          "São Paulo is the only club whose players scored in every single World Cup final played by Brazil.",
-          "São Paulo provided the starting goalkeeper in all five World Cup-winning finals for Brazil.",
-          "In 2002, São Paulo provided five active players—more than any other Brazilian club in that squad.",
-          "In 1970, Gérson was the only São Paulo player in the squad, as Pelé and Tostão played for Santos."
-        ],
-        correctIndex: 0,
-        explanation: "SPFC had players on every Brazil World Cup-winning roster: 1958 (De Sordi, Dino Sani, Mauro Ramos), 1962 (Bellini, Jurandir), 1970 (Gérson), 1994 (Zetti, Cafu, Leonardo, Müller), and 2002 (Rogério Ceni, Belletti, Kaká)."
-      },
-      {
-        block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • Uruguayans at Morumbi (Question 26 of 30)',
-        prompt: "Which legendary Uruguayan defenders created one of the strongest traditions of foreign idols in São Paulo FC history?",
-        options: [
-          "Pedro Rocha (midfielder/idol), Darío Pereyra (1977–1988), and Diego Lugano (2003–2006, 2016–2017).",
-          "Darío Pereyra, Diego Godín, and Diego Lugano.",
-          "Pedro Rocha, Darío Pereyra, and José María Giménez.",
-          "Darío Pereyra, Diego Lugano, and Enzo Francescoli.",
-          "Darío Pereyra, Paolo Montero, and Diego Lugano."
-        ],
-        correctIndex: 0,
-        explanation: "SPFC has a proud Uruguayan lineage led by Pedro Rocha (1970s), Darío Pereyra (who played 453 matches), and Diego Lugano (2005 Libertadores & World champion)."
-      },
-      {
-        block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • Classic Jersey Numbering Curiosity (Question 27 of 30)',
-        prompt: "What iconic uniform quirk distinguishes São Paulo FC's traditional home jersey design from almost every other club in Brazil?",
-        options: [
-          "The club's statutes mandate a white shirt with horizontal red, white, and black stripes across the chest, with the crest centered directly on top of the stripes.",
-          "The club's statutes mandate vertical stripes for domestic competitions and horizontal stripes only for international finals.",
-          "The club's crest is always positioned on the left side over the heart above the horizontal stripes.",
-          "The club's home kit historically includes black shorts and red socks as mandated by the 1930 founding charter.",
-          "The club's away jersey is legally required by statute to be solid black without any stripes."
-        ],
-        correctIndex: 0,
-        explanation: "By club statute, the #1 home kit features a white base with horizontal red-white-black chest stripes and the crest centered directly on the stripes, paired with white shorts and white socks."
-      },
-      {
-        block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • Rivalries & Classic Names (Question 28 of 30)',
-        prompt: "What are the traditional Portuguese names of São Paulo FC's three biggest state derbies against Corinthians, Palmeiras, and Santos?",
-        options: [
-          "Majestoso (vs. Corinthians), Choque-Rei (vs. Palmeiras), and San-São (vs. Santos).",
-          "Clássico Alvinegro (vs. Corinthians), Choque-Rei (vs. Palmeiras), and San-São (vs. Santos).",
-          "Majestoso (vs. Corinthians), Derby Paulista (vs. Palmeiras), and San-São (vs. Santos).",
-          "Choque-Rei (vs. Corinthians), Majestoso (vs. Palmeiras), and Clássico da Saudade (vs. Santos).",
-          "Majestoso (vs. Corinthians), Choque-Rei (vs. Palmeiras), and Clássico Alvinegro (vs. Santos)."
-        ],
-        correctIndex: 0,
-        explanation: "Majestoso = SPFC vs. Corinthians; Choque-Rei = SPFC vs. Palmeiras; San-São = SPFC vs. Santos. ('Derby Paulista' is Corinthians vs. Palmeiras; 'Clássico da Saudade' is Palmeiras vs. Santos.)"
-      },
-      {
-        block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • Record Transfer & International Impact (Question 29 of 30)',
-        prompt: "Which club legend left São Paulo FC directly to become the first player in history to win the Ballon d'Or after playing for SPFC in the 21st century?",
-        options: [
-          "Kaká, who left São Paulo for AC Milan in 2003 and won the 2007 FIFA World Player of the Year and Ballon d'Or.",
-          "Cafu, who left São Paulo for Roma in 1994 and won the 2002 Ballon d'Or.",
-          "Lucas Moura, who left São Paulo for PSG in 2013 and finished top three in the 2019 Ballon d'Or.",
-          "Denilson, who left São Paulo for Real Betis in 1998 as the world's most expensive player and won the Ballon d'Or.",
-          "Casemiro, who left São Paulo for Real Madrid in 2013 and won the 2022 Ballon d'Or."
-        ],
-        correctIndex: 0,
-        explanation: "Kaká graduated from São Paulo's academy, broke out in 2001, transferred to AC Milan in 2003, and won both the 2007 Ballon d'Or and FIFA World Player of the Year."
-      },
-      {
-        block: 3,
-        tier: 'Legends & Curiosities (21–30)',
-        category: 'Block 3 • 'Clube da Fé' Nickname (Question 30 of 30)',
-        prompt: "Where did São Paulo FC's beloved nickname 'O Clube da Fé' (The Club of Faith) originate?",
-        options: [
-          "From a 1940s campaign by fans and press—reinforced by the 1943 coin-landing-upright miracle and dramatic comebacks—celebrating belief in the club even during tough financial years.",
-          "From the fact that São Paulo FC was officially founded inside a Catholic monastery in downtown São Paulo in 1930.",
-          "From the 2005 Club World Cup final when Rogério Ceni prayed at the goal line before every Liverpool corner kick.",
-          "From a slogan invented by Nike during the launch of the 2012 Copa Sudamericana jersey.",
-          "From a promise made by Morumbi's architects to build a cathedral inside the stadium's upper ring."
-        ],
-        correctIndex: 0,
-        explanation: "Popularized by supporters and journalists (notably Thomaz Mazzoni) in the 1930s/1940s during financial reconstruction and the 1943 title run, 'O Clube da Fé' celebrates the club's resilience and unwavering fan belief."
+        tier: "Camp & Media",
+        context: "Brazilian vs. US Style — Explaining the biggest difference you noticed.",
+        words: ["physical", "tactical", "fast pace", "adapt", "experience"],
+        ideal: "The game here is very physical with a really fast pace, so I'm working hard to adapt and learn from this experience.",
+        tip: "Use 'fast pace' instead of 'fast velocity' when describing game speed."
       }
     ];
 
     // =========================================================================
-    // STATE & RANDOMIZATION ENGINE (5 OPTIONS A–E)
+    // STATE & TIMER ENGINE
     // =========================================================================
-    let questionsData = [];
-    let currentView = 'welcome';
-    let currentQuestionIndex = 0;
-    let userAnswers = {};
-    let checkedQuestions = {};
+    let challenges = [];
+    let currentIndex = 0;
+    let timeLeft = 30;
+    let timerInterval = null;
+    let isRunning = false;
+    let isRevealed = false;
+    let completedRounds = {};
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -655,55 +340,37 @@
       return copy;
     }
 
-    function buildRandomizedQuiz() {
-      let prevCorrectIdx = -1;
-
-      questionsData = rawQuestions.map((q) => {
-        const indexedOpts = q.options.map((text, idx) => ({
-          text,
-          isCorrect: idx === q.correctIndex
-        }));
-
-        let shuffledOpts = shuffleArray(indexedOpts);
-        let newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
-
-        let guard = 0;
-        while (newCorrectIdx === prevCorrectIdx && guard < 25) {
-          shuffledOpts = shuffleArray(indexedOpts);
-          newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
-          guard++;
-        }
-
-        prevCorrectIdx = newCorrectIdx;
-
-        return {
-          ...q,
-          options: shuffledOpts.map(o => o.text),
-          correctIndex: newCorrectIdx
-        };
-      });
+    function prepareChallenges() {
+      challenges = rawChallenges.map(item => ({
+        ...item,
+        shuffledWords: shuffleArray(item.words)
+      }));
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      buildRandomizedQuiz();
+    document.addEventListener("DOMContentLoaded", () => {
+      prepareChallenges();
       renderWelcomeScreen();
     });
 
-    function startQuiz() {
-      buildRandomizedQuiz();
-      currentView = 'quiz';
-      currentQuestionIndex = 0;
-      userAnswers = {};
-      checkedQuestions = {};
+    function clearTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isRunning = false;
+    }
 
-      document.getElementById('top-nav-bar').classList.remove('hidden');
-      renderQuestionMenu();
-      renderCurrentQuestion();
+    function startSession() {
+      prepareChallenges();
+      currentIndex = 0;
+      completedRounds = {};
+      document.getElementById("top-nav-bar").classList.remove("hidden");
+      loadRound(0);
     }
 
     function goToMenu() {
-      currentView = 'welcome';
-      document.getElementById('top-nav-bar').classList.add('hidden');
+      clearTimer();
+      document.getElementById("top-nav-bar").classList.add("hidden");
       renderWelcomeScreen();
     }
 
@@ -711,46 +378,46 @@
     // WELCOME SCREEN
     // =========================================================================
     function renderWelcomeScreen() {
-      const appContent = document.getElementById('app-content');
+      const appContent = document.getElementById("app-content");
       appContent.innerHTML = `
         <div class="text-center py-2 space-y-4">
-          <div class="inline-block bg-red-900/60 text-red-200 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-red-500/60">
-            Elite Tricolor Challenge • Warm-Up Quiz
+          <div class="inline-block bg-sky-900/60 text-sky-200 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-sky-500/60">
+            Lesson 6 • Intensive Speaking Lab
           </div>
           <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            São Paulo Futebol Clube: True Fan Quiz (30 Questions)
+            30-Second Speaking Builder
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Think you truly know <strong>São Paulo FC</strong>? Every single question has <strong>5 options (A–E)</strong> crafted with <strong>partial truths mixed with subtle traps</strong>. Only one option is 100% accurate. Read carefully!
+            For each round, you will see a <strong>real camp situation</strong> and <strong>5 scrambled keywords</strong>. Hit <strong>Start Timer</strong> and you have <strong>30 seconds</strong> to build and say a natural sentence out loud in English. When the clock hits <strong>00:00</strong>, the ideal model sentence reveals automatically!
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-1 text-left">
-            <div class="bg-slate-800/85 border border-red-500/50 p-3.5 rounded-xl">
-              <span class="text-[10px] font-extrabold uppercase text-red-400">Block 1 • Q1–Q10</span>
-              <h3 class="text-sm font-bold text-white mt-0.5">History &amp; Morumbi</h3>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                1930/1935 origins, Chácara da Floresta, crest stars, Morumbi inauguration, Rolo Compressor &amp; Menudos.
-              </p>
-            </div>
-            <div class="bg-slate-800/85 border border-white/60 p-3.5 rounded-xl">
-              <span class="text-[10px] font-extrabold uppercase text-slate-200">Block 2 • Q11–Q20</span>
-              <h3 class="text-sm font-bold text-white mt-0.5">Titles &amp; Iconic Finals</h3>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                1992/1993/2005 World &amp; Libertadores runs, Expressinho Tricolor, 2006–2008 three-peat, 2012 &amp; 2023.
-              </p>
-            </div>
             <div class="bg-slate-800/85 border border-sky-500/50 p-3.5 rounded-xl">
-              <span class="text-[10px] font-extrabold uppercase text-sky-400">Block 3 • Q21–Q30</span>
-              <h3 class="text-sm font-bold text-white mt-0.5">Legends &amp; Curiosities</h3>
+              <span class="text-[10px] font-extrabold uppercase text-sky-400">Block 1 • Rounds 1–5</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">On the Pitch</h3>
               <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Rogério Ceni, Serginho Chulapa, Telê Santana, Cotia gems, Uruguayan idols, derbies &amp; kit statutes.
+                High press commands, first-touch corrections, set pieces, and late-game composure.
+              </p>
+            </div>
+            <div class="bg-slate-800/85 border border-red-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-red-400">Block 2 • Rounds 6–10</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Clinic &amp; Recovery</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Rolled ankles, tight calves, medication allergies, icing, and sitting out drills.
+              </p>
+            </div>
+            <div class="bg-slate-800/85 border border-emerald-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-400">Block 3 • Rounds 11–15</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Camp &amp; Media</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Cafeteria recovery meals, dorm etiquette, post-match interviews, and playing style.
               </p>
             </div>
           </div>
 
           <div class="pt-3">
-            <button onclick="startQuiz()" class="bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 text-white border-2 border-white font-bold py-3 px-10 rounded-full text-sm transition shadow-xl uppercase tracking-wide">
-              Start quiz →
+            <button onclick="startSession()" class="bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white border-2 border-white font-bold py-3 px-10 rounded-full text-sm transition shadow-xl uppercase tracking-wide">
+              Start Speaking Lab →
             </button>
           </div>
         </div>
@@ -758,272 +425,280 @@
     }
 
     // =========================================================================
-    // TOP NAVIGATION MENU WITH BLOCK DIVISIONS (1–10 | 11–20 | 21–30)
+    // TOP NAVIGATION BAR (BLOCKS 1–3)
     // =========================================================================
-    function renderQuestionMenu() {
-      const navMenu = document.getElementById('question-nav-menu');
-      const blockBadge = document.getElementById('current-block-badge');
+    function renderNavMenu() {
+      const navMenu = document.getElementById("round-nav-menu");
+      const blockBadge = document.getElementById("current-block-badge");
 
-      if (currentQuestionIndex <= 9) {
-        blockBadge.textContent = "Block 1 • History & Morumbi (Q1–Q10)";
-      } else if (currentQuestionIndex <= 19) {
-        blockBadge.textContent = "Block 2 • Titles & Iconic Finals (Q11–Q20)";
+      if (currentIndex <= 4) {
+        blockBadge.textContent = "Block 1 • On the Pitch (1–5)";
+      } else if (currentIndex <= 9) {
+        blockBadge.textContent = "Block 2 • Clinic & Recovery (6–10)";
       } else {
-        blockBadge.textContent = "Block 3 • Legends & Curiosities (Q21–Q30)";
+        blockBadge.textContent = "Block 3 • Camp & Media (11–15)";
       }
 
-      const blocksMeta = [
-        { label: "Block 1", start: 0, end: 9 },
-        { label: "Block 2", start: 10, end: 19 },
-        { label: "Block 3", start: 20, end: 29 }
+      const blocks = [
+        { label: "Block 1", start: 0, end: 4 },
+        { label: "Block 2", start: 5, end: 9 },
+        { label: "Block 3", start: 10, end: 14 }
       ];
 
-      let menuHTML = '';
-      blocksMeta.forEach((b) => {
-        menuHTML += `
-          <div class="flex items-center gap-1 bg-slate-800/80 border border-slate-700 px-2 py-1 rounded-xl shrink-0">
-            <span class="text-[10px] font-extrabold uppercase text-red-400 mr-1">${b.label}:</span>
-        `;
+      let html = "";
+      blocks.forEach(b => {
+        html += `<div class="flex items-center gap-1 bg-slate-800/80 border border-slate-700 px-2 py-1 rounded-xl shrink-0">
+          <span class="text-[10px] font-extrabold uppercase text-sky-400 mr-1">${b.label}:</span>`;
 
         for (let idx = b.start; idx <= b.end; idx++) {
-          const isAnswered = userAnswers[idx] !== undefined;
-          const isChecked = checkedQuestions[idx] || false;
-
-          let btnClasses = "w-6 h-6 rounded-md text-[11px] font-bold transition flex items-center justify-center border shrink-0 ";
-
-          if (idx === currentQuestionIndex) {
-            btnClasses += "bg-red-600 text-white border-white ring-2 ring-red-400 ";
-          } else if (isChecked) {
-            const isRight = userAnswers[idx] === questionsData[idx].correctIndex;
-            btnClasses += isRight
-              ? "bg-emerald-900/90 text-emerald-300 border-emerald-500 "
-              : "bg-red-950 text-red-300 border-red-500 ";
-          } else if (isAnswered) {
-            btnClasses += "bg-sky-900/80 text-sky-200 border-sky-400 ";
+          let btnCls = "w-6 h-6 rounded-md text-[11px] font-bold transition flex items-center justify-center border shrink-0 ";
+          if (idx === currentIndex) {
+            btnCls += "bg-sky-600 text-white border-white ring-2 ring-sky-400 ";
+          } else if (completedRounds[idx]) {
+            btnCls += "bg-emerald-900/90 text-emerald-300 border-emerald-500 ";
           } else {
-            btnClasses += "bg-slate-900 text-slate-300 border-slate-600 hover:bg-slate-700 ";
+            btnCls += "bg-slate-900 text-slate-300 border-slate-600 hover:bg-slate-700 ";
           }
-
-          menuHTML += `
-            <button onclick="jumpToQuestion(${idx})" class="${btnClasses}">
-              ${idx + 1}
-            </button>
-          `;
+          html += `<button onclick="loadRound(${idx})" class="${btnCls}">${idx + 1}</button>`;
         }
-
-        menuHTML += `</div>`;
+        html += `</div>`;
       });
 
-      navMenu.innerHTML = menuHTML;
-    }
-
-    function jumpToQuestion(idx) {
-      currentQuestionIndex = idx;
-      renderQuestionMenu();
-      renderCurrentQuestion();
-      document.getElementById('app-content').scrollTop = 0;
+      navMenu.innerHTML = html;
     }
 
     // =========================================================================
-    // RENDER CURRENT QUESTION (5 OPTIONS A–E)
+    // ROUND LOADER & TIMER CONTROLS
     // =========================================================================
-    function renderCurrentQuestion() {
-      const q = questionsData[currentQuestionIndex];
-      const isChecked = checkedQuestions[currentQuestionIndex] || false;
-      const selectedOption = userAnswers[currentQuestionIndex];
-      const appContent = document.getElementById('app-content');
-      const optionLabels = ['A', 'B', 'C', 'D', 'E'];
+    function loadRound(idx) {
+      clearTimer();
+      currentIndex = idx;
+      timeLeft = 30;
+      isRevealed = false;
+      renderNavMenu();
+      renderRoundUI();
+      document.getElementById("app-content").scrollTop = 0;
+    }
 
-      let html = `
-        <div class="space-y-3">
+    function toggleTimer() {
+      if (isRevealed) return;
+      if (isRunning) {
+        clearTimer();
+        renderRoundUI();
+      } else {
+        isRunning = true;
+        renderRoundUI();
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            clearTimer();
+            revealAnswer();
+          } else {
+            updateTimerDisplayOnly();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearTimer();
+      timeLeft = 30;
+      isRevealed = false;
+      renderRoundUI();
+    }
+
+    function revealAnswer() {
+      clearTimer();
+      isRevealed = true;
+      completedRounds[currentIndex] = true;
+      renderNavMenu();
+      renderRoundUI();
+    }
+
+    function updateTimerDisplayOnly() {
+      const display = document.getElementById("timer-display");
+      const bar = document.getElementById("timer-progress-bar");
+      if (!display || !bar) return;
+
+      const sec = String(timeLeft).padStart(2, "0");
+      display.textContent = `00:${sec}`;
+
+      const pct = (timeLeft / 30) * 100;
+      bar.style.width = `${pct}%`;
+
+      if (timeLeft <= 5) {
+        display.classList.add("timer-urgent");
+        bar.classList.remove("bg-sky-400", "bg-amber-400");
+        bar.classList.add("bg-red-500");
+      } else if (timeLeft <= 12) {
+        bar.classList.remove("bg-sky-400");
+        bar.classList.add("bg-amber-400");
+      }
+    }
+
+    // =========================================================================
+    // RENDER ROUND UI
+    // =========================================================================
+    function renderRoundUI() {
+      const item = challenges[currentIndex];
+      const appContent = document.getElementById("app-content");
+      const formattedSec = String(timeLeft).padStart(2, "0");
+      const pct = (timeLeft / 30) * 100;
+
+      let barColor = "bg-sky-400";
+      if (timeLeft <= 5) barColor = "bg-red-500";
+      else if (timeLeft <= 12) barColor = "bg-amber-400";
+
+      const wordChipsHTML = item.shuffledWords.map(w => `
+        <span class="word-chip px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold text-white tracking-wide">
+          ${w}
+        </span>
+      `).join("");
+
+      appContent.innerHTML = `
+        <div class="space-y-4">
+          <!-- Header Info -->
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
             <div>
-              <span class="text-[10px] font-extrabold uppercase text-red-400 tracking-wider">${q.category}</span>
-              <h2 class="text-sm sm:text-base font-bold text-white">Question ${currentQuestionIndex + 1} of ${questionsData.length}</h2>
+              <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">${item.tier} • Speaking Builder</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">Round ${currentIndex + 1} of ${challenges.length}</h2>
             </div>
             <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border bg-slate-800 text-slate-200 border-slate-600">
-              ${q.tier}
+              30-Second Challenge
             </span>
           </div>
 
-          <p class="text-xs sm:text-sm font-bold text-white pt-0.5 leading-relaxed">
-            ${q.prompt}
-          </p>
+          <!-- Scenario Context -->
+          <div class="bg-slate-800/80 border border-slate-600 rounded-xl p-3.5 text-left">
+            <span class="text-[10px] font-extrabold uppercase text-amber-400 tracking-wider">Situation</span>
+            <p class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-relaxed">
+              ${item.context}
+            </p>
+          </div>
 
+          <!-- Timer Box -->
+          <div class="bg-slate-900/90 border-2 ${timeLeft <= 5 && !isRevealed ? 'border-red-500' : 'border-slate-700'} rounded-2xl p-4 text-center space-y-2.5 shadow-lg">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="timer-display" class="text-3xl sm:text-4xl font-black font-display tracking-wider px-4 py-1.5 rounded-xl bg-slate-950 border-2 border-slate-700 text-white ${timeLeft <= 5 && !isRevealed ? 'timer-urgent' : ''}">
+                  00:${formattedSec}
+                </div>
+                <div class="text-left">
+                  <p class="text-[11px] font-extrabold uppercase text-slate-400">Time Remaining</p>
+                  <p class="text-xs text-slate-300 font-semibold">
+                    ${isRevealed ? "Time's up! Compare your sentence." : isRunning ? "Speak out loud now!" : "Press Start when ready."}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${!isRevealed ? `
+                  <button onclick="toggleTimer()" class="bg-gradient-to-r ${isRunning ? 'from-amber-600 to-amber-700' : 'from-emerald-600 to-emerald-700'} text-white border border-white font-bold py-2 px-5 rounded-full text-xs transition shadow uppercase">
+                    ${isRunning ? "⏸ Pause" : "▶ Start Timer"}
+                  </button>
+                ` : ""}
+                <button onclick="resetTimer()" class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+                  ↺ Reset
+                </button>
+                ${!isRevealed ? `
+                  <button onclick="revealAnswer()" class="bg-red-700 hover:bg-red-800 text-white border border-red-400 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+                    👁 Show Ideal
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+              <div id="timer-progress-bar" class="h-full ${barColor} transition-all duration-1000 linear" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <!-- Scrambled Keywords -->
           <div class="space-y-2 pt-1">
-      `;
-
-      q.options.forEach((optText, optIdx) => {
-        let labelColor = "bg-slate-700 text-slate-200";
-        let cardStyle = "border-slate-700 hover:border-red-400 bg-slate-800/75 hover:bg-slate-700/80";
-
-        if (selectedOption === optIdx) {
-          labelColor = "bg-red-600 text-white";
-          cardStyle = "border-red-400 bg-red-900/45 ring-1 ring-red-400";
-        }
-
-        if (isChecked) {
-          if (optIdx === q.correctIndex) {
-            labelColor = "bg-emerald-500 text-white";
-            cardStyle = "border-emerald-500 bg-emerald-900/80 ring-1 ring-emerald-400 font-medium";
-          } else if (selectedOption === optIdx && optIdx !== q.correctIndex) {
-            labelColor = "bg-red-500 text-white";
-            cardStyle = "border-red-500 bg-red-900/80";
-          } else {
-            cardStyle = "border-slate-700 opacity-50 bg-slate-800/50";
-          }
-        }
-
-        html += `
-          <button
-            onclick="selectOption(${optIdx})"
-            ${isChecked ? 'disabled' : ''}
-            class="w-full text-left p-2.5 sm:p-3 rounded-xl border-2 transition flex items-start gap-3 shadow-sm ${cardStyle}">
-            <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 ${labelColor}">
-              ${optionLabels[optIdx]}
-            </span>
-            <span class="text-xs sm:text-sm text-slate-100 pt-0.5 leading-snug">
-              ${optText}
-            </span>
-          </button>
-        `;
-      });
-
-      html += `</div>`;
-
-      if (isChecked) {
-        const isFullHit = selectedOption === q.correctIndex;
-        html += `
-          <div class="mt-3 p-3.5 rounded-xl border-2 ${isFullHit ? 'bg-emerald-950/90 border-emerald-500 text-emerald-100' : 'bg-red-950/90 border-red-500 text-red-100'} shadow-md">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-base">${isFullHit ? '✅' : '❌'}</span>
-              <h3 class="font-bold text-xs sm:text-sm uppercase">${isFullHit ? 'Correct! True Tricolor Knowledge!' : 'Not Quite! Check the Trap:'}</h3>
-            </div>
-            <div class="text-xs sm:text-sm leading-relaxed border-t border-white/15 pt-2">
-              The correct answer is <strong>${optionLabels[q.correctIndex]}</strong>.<br><br>${q.explanation}
+            <p class="text-[11px] font-extrabold uppercase text-slate-400 tracking-wider text-center">
+              Build a spoken sentence using these words:
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 py-2">
+              ${wordChipsHTML}
             </div>
           </div>
-        `;
-      }
 
-      const canVerify = !isChecked && selectedOption !== undefined;
-
-      html += `
-        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
-          <button
-            onclick="prevQuestion()"
-            ${currentQuestionIndex === 0 ? 'disabled' : ''}
-            class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
-            ◄ Previous
-          </button>
-
-          <button
-            id="check-btn"
-            onclick="checkAnswer()"
-            ${!canVerify ? 'disabled' : ''}
-            class="bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 disabled:opacity-40 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
-            Check
-          </button>
-
-          ${currentQuestionIndex < questionsData.length - 1 ? `
-            <button
-              onclick="nextQuestion()"
-              class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
-              Next ►
-            </button>
+          <!-- Ideal Sentence Reveal Box -->
+          ${isRevealed ? `
+            <div class="p-4 rounded-2xl border-2 bg-emerald-950/90 border-emerald-500 text-emerald-100 shadow-xl space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">✅</span>
+                <h3 class="font-bold text-xs sm:text-sm uppercase tracking-wider text-emerald-300">Ideal Spoken Sentence</h3>
+              </div>
+              <p class="text-sm sm:text-base font-extrabold text-white leading-relaxed border-t border-white/15 pt-2">
+                "${item.ideal}"
+              </p>
+              <p class="text-xs text-emerald-200/90 leading-relaxed pt-1">
+                <strong>Coach's Tip:</strong> ${item.tip}
+              </p>
+            </div>
           ` : `
-            <button
-              onclick="showResultsSummary()"
-              class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-4 rounded-full text-xs transition shadow uppercase">
-              Finish
-            </button>
+            <div class="p-3.5 rounded-xl border border-dashed border-slate-600 bg-slate-800/40 text-center">
+              <p class="text-xs text-slate-400 italic">
+                The ideal sentence will appear automatically when the 30-second timer reaches 00:00.
+              </p>
+            </div>
           `}
+
+          <!-- Bottom Navigation -->
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700">
+            <button
+              onclick="loadRound(${currentIndex - 1})"
+              ${currentIndex === 0 ? "disabled" : ""}
+              class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+              ◄ Previous
+            </button>
+
+            ${currentIndex < challenges.length - 1 ? `
+              <button
+                onclick="loadRound(${currentIndex + 1})"
+                class="bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+                Next Round ►
+              </button>
+            ` : `
+              <button
+                onclick="showSummary()"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+                Finish Lab ✓
+              </button>
+            `}
+          </div>
         </div>
       `;
-
-      appContent.innerHTML = html;
     }
 
     // =========================================================================
-    // INTERACTION HANDLERS
+    // SUMMARY SCREEN
     // =========================================================================
-    function selectOption(optIdx) {
-      if (checkedQuestions[currentQuestionIndex]) return;
-      userAnswers[currentQuestionIndex] = optIdx;
-      renderQuestionMenu();
-      renderCurrentQuestion();
-    }
-
-    function checkAnswer() {
-      if (userAnswers[currentQuestionIndex] === undefined) return;
-      checkedQuestions[currentQuestionIndex] = true;
-      renderQuestionMenu();
-      renderCurrentQuestion();
-    }
-
-    function prevQuestion() {
-      if (currentQuestionIndex > 0) jumpToQuestion(currentQuestionIndex - 1);
-    }
-
-    function nextQuestion() {
-      if (currentQuestionIndex < questionsData.length - 1) jumpToQuestion(currentQuestionIndex + 1);
-    }
-
-    // =========================================================================
-    // FINAL PERFORMANCE REPORT
-    // =========================================================================
-    function showResultsSummary() {
-      let b1 = 0, b2 = 0, b3 = 0;
-      questionsData.forEach((q, idx) => {
-        if (userAnswers[idx] === q.correctIndex) {
-          if (q.block === 1) b1++;
-          else if (q.block === 2) b2++;
-          else b3++;
-        }
-      });
-
-      const totalPoints = b1 + b2 + b3;
-      const totalQuestions = questionsData.length;
-      const percentage = ((totalPoints / totalQuestions) * 100).toFixed(1);
-      const scoreOutOfTen = ((totalPoints / totalQuestions) * 10).toFixed(1);
-
-      let rank = "Casual Supporter";
-      if (totalPoints >= 27) rank = "Soberano Legend (Hall of Fame)";
-      else if (totalPoints >= 22) rank = "Morumbi Season-Ticket Veteran";
-      else if (totalPoints >= 16) rank = "Dedicated Tricolor Fan";
-
-      const appContent = document.getElementById('app-content');
+    function showSummary() {
+      clearTimer();
+      const doneCount = Object.keys(completedRounds).length;
+      const appContent = document.getElementById("app-content");
       appContent.innerHTML = `
-        <div class="space-y-4 text-center py-2">
-          <div class="bg-slate-800/80 border border-red-500/50 rounded-2xl p-3.5 shadow-sm">
-            <span class="text-[10px] font-extrabold uppercase text-red-400 tracking-wider">São Paulo FC Elite Quiz • Complete</span>
-            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Rank: ${rank}</h2>
+        <div class="space-y-4 text-center py-4">
+          <div class="bg-slate-800/80 border border-emerald-500/50 rounded-2xl p-4 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase text-emerald-400 tracking-wider">Lesson 6 • Speaking Builder Complete</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white mt-1">Great Work! Keep Speaking Out Loud!</h2>
           </div>
 
-          <div class="bg-slate-900/90 text-white rounded-2xl p-5 shadow-xl border-2 border-red-500 flex flex-col items-center justify-center">
-            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Overall Score</span>
-            <div class="text-3xl sm:text-4xl font-black text-red-400 my-1">${scoreOutOfTen} <span class="text-base text-slate-400 font-normal">/ 10.0</span></div>
-            <p class="text-xs text-slate-300 font-medium">Accuracy: <strong class="text-white">${percentage}%</strong> (${totalPoints} of ${totalQuestions} correct)</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
-            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
-              <span class="text-[10px] font-extrabold uppercase text-red-400">Block 1 • History</span>
-              <p class="text-sm font-bold text-white mt-1">${b1} / 10 correct</p>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
-              <span class="text-[10px] font-extrabold uppercase text-slate-200">Block 2 • Titles</span>
-              <p class="text-sm font-bold text-white mt-1">${b2} / 10 correct</p>
-            </div>
-            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
-              <span class="text-[10px] font-extrabold uppercase text-sky-400">Block 3 • Legends</span>
-              <p class="text-sm font-bold text-white mt-1">${b3} / 10 correct</p>
-            </div>
+          <div class="bg-slate-900/90 text-white rounded-2xl p-6 shadow-xl border-2 border-sky-500 flex flex-col items-center justify-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Rounds Completed</span>
+            <div class="text-4xl font-black text-sky-400 my-1">${doneCount} <span class="text-base text-slate-400 font-normal">/ ${challenges.length}</span></div>
+            <p class="text-xs text-slate-300 max-w-md mt-1">
+              Review any challenging round by clicking its number in the top bar or restart for freshly shuffled word order.
+            </p>
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-3 border-t border-slate-700">
-            <button onclick="startQuiz()" class="w-full sm:w-auto bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 text-white border-2 border-white font-bold py-2.5 px-6 rounded-full text-xs transition shadow">
-              🔄 Restart Quiz (New Random Order)
+            <button onclick="startSession()" class="w-full sm:w-auto bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white border-2 border-white font-bold py-2.5 px-6 rounded-full text-xs transition shadow">
+              🔄 Restart (Reshuffle Words)
             </button>
             <button onclick="goToMenu()" class="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2.5 px-6 rounded-full text-xs transition shadow">
               🏠 Back to Instructions
